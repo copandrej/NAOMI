@@ -1,5 +1,7 @@
 # Examples of Multi Agent Deep Reinforcement Learning; enabled by NAOMI
 
+> **Deprecated:** the NAOMI Ray image no longer includes RLlib and PyTorch since NAOMI 0.6.0. Use NAOMI 0.5.0 or older for these examples.
+
 ## Important
 
 - Multi agent server/client example is not supported by NAOMI 0.1.0 please use source code to install the helm charts after modifying the values file:

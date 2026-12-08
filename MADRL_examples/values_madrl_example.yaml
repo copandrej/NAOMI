@@ -1,4 +1,4 @@
-# For all values refer to 'helm_charts/SEMR/values.yaml'
+# For all values refer to 'helm_charts/NAOMI/values.yaml'
 # Change <CHANGE-ME> to IP of machine running the k8s cluster
 general:
   ip: "<CHANGE-ME>"

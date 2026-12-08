@@ -128,7 +128,7 @@ We can also store the model to MLFlow if needed. See [MLflow Integration](#mlflo
 In some cases you might need to add aditional dependencies to Ray cluster. It should already cover most of the ML use cases however if something specific is needed you can add them to Ray init configuration. For example we had to do this for our TinyML examples. If you need to install additional Python packages, you can do it like this. 
 
 ```python
-runtime_env = {"pip": ["silabs-mltk[full]==0.19.0"]}
+runtime_env = {"pip": ["scikit-learn"]}
 ray.init(address=f"ray://{SYSTEM_IP}:30001", ignore_reinit_error=True, runtime_env=runtime_env)
 ```
 
@@ -213,11 +213,22 @@ Make sure to adjust __init__.py to include any new tasks. See the QoE example fo
 
 ## Step 6: Build and Deploy
 
-Next step is to build the Docker image for your workflow and run it on NAOMI. This involves creating a Dockerfile, building the image, and pushing it to your container registry. All our examples use the same template for this process. However feel free to copy docker_build.sh and Dockerfile and requirements.txt from the workflow_examples directory to your own project directory.
+Next step is to build the Docker image for your workflow and run it on NAOMI. This involves creating a Dockerfile, building the image, and pushing it to your container registry. All our examples use the same template for this process; feel free to copy docker_build.sh and Dockerfile from the workflow_examples directory to your own project directory.
 
 ### 1. Setup Requirements
 
-Adjust requirements.txt with all dependencies for your ML code. See the requirements from our examples as a template. Core requirements for NAOMI should not be removed. (Ray, FastAPI, mlflow, flytekit, pillow, s3fs, kubernetes)
+Flyte tasks talk to the Ray cluster through the Ray client, which only works when Ray and Python versions match the cluster exactly (Ray 2.61.0, Python 3.11).
+The easiest way is to build on the NAOMI Ray image, which already has Ray, TensorFlow/Keras, MLflow, flytekit and the other core packages, and add only what your code needs:
+
+```dockerfile
+FROM copandrej/ijs-custom:ray-amd64-ray261
+USER root
+RUN uv pip install --system <your extra packages>
+COPY . /root
+```
+
+You can also use your own base image, as long as it has Python 3.11, `ray==2.61.0` and `flytekit`.
+Packages used inside Ray tasks (`@ray.remote` functions) must also be available on the Ray cluster: either in the Ray image or via `runtime_env={"pip": [...]}` (see Step 3).
 
 ### 2. Docker Image
 
