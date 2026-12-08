@@ -39,7 +39,7 @@ Skip this step if you already have a kubernetes cluster with required addons.
 
 ```bash
 helm repo add naomi_charts https://copandrej.github.io/NAOMI/
-helm install naomi naomi_charts/NAOMI --version 0.4.1 --values values_example.yaml -n your_namespace
+helm install naomi naomi_charts/NAOMI --version 0.5.0 --values values_example.yaml -n your_namespace
 ```
 
 
@@ -194,6 +194,29 @@ Add the following to your Cursor MCP configuration (`.cursor/mcp.json`):
     }
   }
 }
+```
+
+## NAOMI Agent
+
+NAOMI includes an optional chat agent that operates the cluster through the NAOMI MCP server: ask about pods, buckets, experiments, deployments or metrics and it answers with live data.
+It connects to any OpenAI-compatible LLM endpoint, typically on another machine: Ollama or vLLM on a GPU server, or a hosted API such as OpenAI. Source: [Agentic NAOMI](https://github.com/copandrej/NAOMI-MCP).
+
+Enable it together with the MCP server in your values file:
+
+```yaml
+naomiMcp:
+  enabled: true
+naomiAgent:
+  enabled: true
+  baseUrl: "http://<LLM-HOST>:11434/v1"  # OpenAI-compatible endpoint
+  model: "qwen3.5:9b-64k"                # model name on that endpoint (tested with qwen3.5:9b on Ollama)
+  contextWindow: 65536                   # the model's context size in tokens
+```
+
+The chat UI is available at `http://<node_ip>:31009`. If the endpoint needs an API key, store it in a Secret and set `naomiAgent.secretName`:
+
+```bash
+kubectl create secret generic naomi-agent-llm --from-literal=OPENAI_API_KEY=<key> -n your_namespace
 ```
 
 

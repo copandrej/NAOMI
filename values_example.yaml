@@ -93,6 +93,13 @@ flyte-binary:
 naomiMcp:
   enabled: false
 
+# NAOMI Agent: chat UI at http://<node_ip>:31009. Requires naomiMcp.enabled: true
+naomiAgent:
+  enabled: false
+  baseUrl: "http://<LLM-HOST>:11434/v1"  # Any OpenAI-compatible endpoint (Ollama, vLLM, OpenAI, ...), usually not the NAOMI node
+  model: "qwen3.5:9b-64k"                # Model name on that endpoint (tested with qwen3.5:9b, 64k context, on Ollama)
+  contextWindow: 65536                   # The model's context size in tokens
+
 # promethes&grafana
 kube-prometheus-stack:
   enabled: true

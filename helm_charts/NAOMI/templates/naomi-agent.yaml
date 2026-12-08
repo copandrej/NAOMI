@@ -1,0 +1,91 @@
+{{- if .Values.naomiAgent.enabled }}
+{{- if not .Values.naomiMcp.enabled }}
+{{- fail "naomiAgent requires naomiMcp.enabled: true" }}
+{{- end }}
+---
+# Deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: naomi-agent
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/name: naomi-agent
+    app.kubernetes.io/part-of: naomi
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: naomi-agent
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: naomi-agent
+        app.kubernetes.io/part-of: naomi
+    spec:
+      containers:
+        - name: naomi-agent
+          image: {{ .Values.naomiAgent.image }}
+          imagePullPolicy: {{ .Values.naomiAgent.imagePullPolicy | default "IfNotPresent" }}
+          ports:
+            - containerPort: 8000
+              name: http
+              protocol: TCP
+          env:
+            # Any OpenAI-compatible endpoint (pydantic-ai "openai-chat" provider)
+            - name: MODEL
+              value: {{ printf "openai-chat:%s" .Values.naomiAgent.model | quote }}
+            - name: OPENAI_BASE_URL
+              value: {{ .Values.naomiAgent.baseUrl | quote }}
+            - name: CONTEXT_WINDOW
+              value: {{ .Values.naomiAgent.contextWindow | quote }}
+            - name: MCP_URL
+              value: "http://naomi-mcp:8000/mcp"
+            - name: NAOMI_SYSTEM_IP
+              value: {{ .Values.general.ip | quote }}
+          {{- with .Values.naomiAgent.secretName }}
+          # API keys (OPENAI_API_KEY, GOOGLE_API_KEY, ...) from an existing Secret
+          envFrom:
+            - secretRef:
+                name: {{ . }}
+          {{- end }}
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 5
+          livenessProbe:
+            tcpSocket:
+              port: http
+            initialDelaySeconds: 30
+            periodSeconds: 30
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: "1"
+              memory: 1Gi
+
+---
+# Service - NodePort — chat UI at http://<node_ip>:{{ .Values.naomiAgent.nodePort }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: naomi-agent
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/name: naomi-agent
+    app.kubernetes.io/part-of: naomi
+spec:
+  type: NodePort
+  selector:
+    app.kubernetes.io/name: naomi-agent
+  ports:
+    - name: http
+      port: 8000
+      targetPort: http
+      nodePort: {{ .Values.naomiAgent.nodePort }}
+      protocol: TCP
+{{- end }}

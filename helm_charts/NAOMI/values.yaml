@@ -237,6 +237,26 @@ naomiMcp:
 
 #################################################
 #
+# NAOMI Agent
+#
+# Chat UI with an AI agent that operates NAOMI through the MCP server (requires naomiMcp.enabled: true).
+# Connect it to any OpenAI-compatible LLM endpoint: Ollama or vLLM on another machine, OpenAI, Anthropic, ...
+#
+# Chat UI: http://<node_ip>:<nodePort>
+################################################
+
+naomiAgent:
+  enabled: false                            # Set to true to deploy the agent (naomiMcp must be enabled too)
+  image: copandrej/naomi-agent:latest
+  imagePullPolicy: IfNotPresent
+  nodePort: 31009                           # NodePort for the chat UI
+  baseUrl: "http://<LLM-HOST>:11434/v1"     # OpenAI-compatible endpoint, e.g. Ollama http://<host>:11434/v1, vLLM http://<host>:8000/v1, https://api.openai.com/v1
+  model: "qwen3.5:9b-64k"                   # Model name on that endpoint (tested with qwen3.5:9b, 64k context, on Ollama)
+  contextWindow: 65536                      # The model's context size in tokens, shown as "context left" in the UI
+  secretName: ""                            # Optional Secret with OPENAI_API_KEY, for endpoints that need a key
+
+#################################################
+#
 # prometheus-grafana
 #
 # kube-prometheus-stack is a subchart, for all possible configurations and values refer to: https://artifacthub.io/packages/helm/prometheus-community/kube-prometheus-stack

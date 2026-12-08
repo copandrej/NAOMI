@@ -57,6 +57,11 @@ nodes:
     hostPort: 31008
     protocol: TCP
     listenAddress: "0.0.0.0"
+  # NAOMI Agent
+  - containerPort: 31009
+    hostPort: 31009
+    protocol: TCP
+    listenAddress: "0.0.0.0"
   # Flyte
   - containerPort: 31081
     hostPort: 31081
@@ -127,6 +132,13 @@ minio:
 
 naomiMcp:
   enabled: true
+
+# Uncomment to deploy the NAOMI agent (needs an OpenAI-compatible LLM endpoint)
+#naomiAgent:
+#  enabled: true
+#  baseUrl: "http://<LLM-HOST>:11434/v1"
+#  model: "qwen3.5:9b-64k"
+#  contextWindow: 65536
      
 kube-prometheus-stack:
   enabled: true
@@ -136,10 +148,10 @@ kube-prometheus-stack:
         enabled: true
 EOF
 
-# Install NAOMI-0.4.1 with a Helm command in a namespace called "project"
+# Install NAOMI-0.5.0 with a Helm command in a namespace called "project"
 helm repo add naomi_charts https://copandrej.github.io/NAOMI/
 helm repo update
-helm install naomi naomi_charts/NAOMI --version 0.4.1 --values values-kind.yaml -n project --create-namespace
+helm install naomi naomi_charts/NAOMI --version 0.5.0 --values values-kind.yaml -n project --create-namespace
 
 rm values-kind.yaml
 echo "✅ NAOMI deployment is in progress. This will take a few minutes. You can check the status of the pods with: kubectl get pods -n project -w"
@@ -150,3 +162,4 @@ echo "MinIO: http://$HOST_IP:30090/"
 echo "Grafana: http://$HOST_IP:30000/"
 echo "MLflow: http://$HOST_IP:31007/#/models"
 echo "NAOMI MCP: http://$HOST_IP:31008/mcp"
+echo "NAOMI Agent (if enabled): http://$HOST_IP:31009/"
