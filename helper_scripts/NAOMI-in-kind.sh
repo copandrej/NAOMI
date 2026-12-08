@@ -159,7 +159,7 @@ rm values-kind.yaml
 echo "✅ NAOMI deployment is in progress. This will take a few minutes. You can check the status of the pods with: kubectl get pods -n project -w"
 echo "Dashboards are available at:"
 echo "Ray: http://$HOST_IP:30265/"
-echo "Flyte: http://$HOST_IP:31082/"
+echo "Flyte: http://$HOST_IP:31082/console"
 echo "MinIO: http://$HOST_IP:30090/"
 echo "Grafana: http://$HOST_IP:30000/"
 echo "MLflow: http://$HOST_IP:31007/#/models"

@@ -269,7 +269,7 @@ Useful API endpoints and dashboards for NAOMI:
 
 - Ray API: `ray://{SYSTEM_IP}:30001`
 - Ray Dashboard: `http://{SYSTEM_IP}/ray/`
-- Flyte Dashboard: `http://{SYSTEM_IP}:31082`
+- Flyte Dashboard: `http://{SYSTEM_IP}:31082/console`
 - Grafana Dashboard: `http://{SYSTEM_IP}:30000` (credentials: admin/prom-operator)
 - Prometheus: `http://{SYSTEM_IP}:30002`
 - MinIO: `http://{SYSTEM_IP}:30090` (credentials: minio/miniostorage)

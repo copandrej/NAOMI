@@ -14,6 +14,8 @@ microk8s status --wait-ready
 
 # Alias microk8s kubectl to kubectl, if kubectl not installed
 # sudo snap alias microk8s.kubectl kubectl
+mkdir -p $HOME/.kube
+cp $HOME/.kube/config $HOME/.kube/config.bak 2>/dev/null || true  # keep existing contexts
 microk8s config > $HOME/.kube/config
 export KUBECONFIG=$HOME/.kube/config
 echo "Waiting for system pods.."

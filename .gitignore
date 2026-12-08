@@ -2,6 +2,7 @@ mlruns/
 *.png
 mlartifacts/
 __pycache__
+.venv/
 .zen/
 .idea
 .ipynb_checkpoints

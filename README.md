@@ -39,7 +39,7 @@ Skip this step if you already have a kubernetes cluster with required addons.
 
 ```bash
 helm repo add naomi_charts https://copandrej.github.io/NAOMI/
-helm install naomi naomi_charts/NAOMI --version 0.6.0 --values values_example.yaml -n your_namespace
+helm install naomi naomi_charts/NAOMI --version 0.6.0 --values values_example.yaml -n your_namespace --create-namespace
 ```
 
 Upgrading an existing install to a new NAOMI version may break it, reinstall instead (`helm uninstall naomi -n your_namespace`, then `helm install` as above).
@@ -51,6 +51,7 @@ The project uses [uv](https://docs.astral.sh/uv/) for dependency management. Ins
 ```bash
 curl -LsSf https://astral.sh/uv/install.sh | sh
 uv sync
+source .venv/bin/activate  # the example commands below run inside this environment
 ```
 Then connect flytectl to the cluster:
 ```bash
@@ -80,7 +81,7 @@ System should be deployed in a closed network as access to dashboards and APIs i
 
 #### Dashboards
 - Ray: `http://<node_ip>:30265/`
-- Flyte: `http://<node_ip>:31082/`
+- Flyte: `http://<node_ip>:31082/console`
 - MinIO: `http://<node_ip>:30090/`
 - Grafana: `http://<node_ip>:30000/`
 - MLflow: `http://<node_ip>:31007/#/models`
@@ -104,7 +105,7 @@ Workflow example in `workflow_examples/QoE_Prediction/`.
 Quality of Experience (QoE) prediction is a workflow example adjusted from O-RAN SC AI/ML Framework use case https://docs.o-ran-sc.org/en/latest/projects.html#ai-ml-framework.
 
 1. Populate MinIO with file `insert.py` in `workflow_examples/QoE_Prediction/populate_minio/` (Change IP endpoint of MinIO in the script).
-2. Run the workflow with Flyte CLI; --bt_s is batch size, --n is dataset size (1, 10, 100):
+2. Run the workflow with Flyte CLI from `workflow_examples/QoE_Prediction/` directory; --bt_s is batch size, --n is dataset size (1, 10, 100):
     ```bash
    pyflyte run --remote --env SYSTEM_IP=$(hostname -I | awk '{print $1}') --image copandrej/flyte_workflow:10 wf.py qoe_train --bt_s 10 --n 1
    ```
