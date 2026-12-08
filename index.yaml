@@ -2,8 +2,38 @@ apiVersion: v1
 entries:
   NAOMI:
   - apiVersion: v2
+    appVersion: 0.5.0
+    created: "2026-12-08T10:32:12.339381831+01:00"
+    dependencies:
+    - condition: mlflow.enabled
+      name: mlflow
+      repository: oci://registry-1.docker.io/bitnamicharts
+      version: 5.1.17
+    - condition: minio.enabled
+      name: minio
+      repository: oci://registry-1.docker.io/bitnamicharts
+      version: 17.0.21
+    - condition: flyte-binary.enabled
+      name: flyte-binary
+      repository: https://helm.flyte.org
+      version: 1.16.4
+    - name: kuberay-operator
+      repository: https://ray-project.github.io/kuberay-helm/
+      version: 1.5.1
+    - condition: kube-prometheus-stack.enabled
+      name: kube-prometheus-stack
+      repository: https://prometheus-community.github.io/helm-charts
+      version: 76.4.1
+    description: NAOMI Helm chart for Kubernetes
+    digest: b16058b66e88eea28cebdedd62e83c5bec2a59adab1f39e01b98b972bacf2ba8
+    name: NAOMI
+    type: application
+    urls:
+    - https://copandrej.github.io/NAOMI/NAOMI-0.5.0.tgz
+    version: 0.5.0
+  - apiVersion: v2
     appVersion: 0.4.1
-    created: "2026-03-02T09:18:06.933792675+01:00"
+    created: "2026-12-08T10:32:12.066530897+01:00"
     dependencies:
     - condition: mlflow.enabled
       name: mlflow
@@ -33,7 +63,7 @@ entries:
     version: 0.4.1
   - apiVersion: v2
     appVersion: 0.4.0
-    created: "2026-03-02T09:18:06.836638689+01:00"
+    created: "2026-12-08T10:32:11.804555792+01:00"
     dependencies:
     - condition: mlflow.enabled
       name: mlflow
@@ -63,7 +93,7 @@ entries:
     version: 0.4.0
   - apiVersion: v2
     appVersion: 0.3.2
-    created: "2026-03-02T09:18:06.740020975+01:00"
+    created: "2026-12-08T10:32:11.546146395+01:00"
     dependencies:
     - condition: mlflow.enabled
       name: mlflow
@@ -93,7 +123,7 @@ entries:
     version: 0.3.2
   - apiVersion: v2
     appVersion: 0.3.1
-    created: "2026-03-02T09:18:06.64044866+01:00"
+    created: "2026-12-08T10:32:11.279870349+01:00"
     dependencies:
     - condition: mlflow.enabled
       name: mlflow
@@ -123,7 +153,7 @@ entries:
     version: 0.3.1
   - apiVersion: v2
     appVersion: 0.3.0
-    created: "2026-03-02T09:18:06.53670472+01:00"
+    created: "2026-12-08T10:32:11.027127469+01:00"
     dependencies:
     - condition: mlflow.enabled
       name: mlflow
@@ -153,7 +183,7 @@ entries:
     version: 0.3.0
   - apiVersion: v2
     appVersion: 0.2.0
-    created: "2026-03-02T09:18:06.437729278+01:00"
+    created: "2026-12-08T10:32:10.764350381+01:00"
     dependencies:
     - condition: mlflow.enabled
       name: mlflow
@@ -183,7 +213,7 @@ entries:
     version: 0.2.0
   - apiVersion: v2
     appVersion: 0.1.0
-    created: "2026-03-02T09:18:06.361909018+01:00"
+    created: "2026-12-08T10:32:10.526756922+01:00"
     dependencies:
     - condition: mlflow.enabled
       name: mlflow
@@ -214,7 +244,7 @@ entries:
   SEMR:
   - apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-03-02T09:18:07.258623156+01:00"
+    created: "2026-12-08T10:32:13.18568882+01:00"
     dependencies:
     - condition: mlflow.enabled
       name: mlflow
@@ -244,7 +274,7 @@ entries:
     version: 0.1.3
   - apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-03-02T09:18:07.173696728+01:00"
+    created: "2026-12-08T10:32:12.978441044+01:00"
     dependencies:
     - condition: mlflow.enabled
       name: mlflow
@@ -274,7 +304,7 @@ entries:
     version: 0.1.2
   - apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-03-02T09:18:07.093593482+01:00"
+    created: "2026-12-08T10:32:12.762402325+01:00"
     dependencies:
     - condition: mlflow.enabled
       name: mlflow
@@ -304,7 +334,7 @@ entries:
     version: 0.1.1
   - apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-03-02T09:18:07.018418167+01:00"
+    created: "2026-12-08T10:32:12.551817252+01:00"
     dependencies:
     - name: mlflow
       repository: oci://registry-1.docker.io/bitnamicharts
@@ -331,7 +361,7 @@ entries:
   SEMR_inference:
   - apiVersion: v2
     appVersion: 1.0.0
-    created: "2026-03-02T09:18:07.259415405+01:00"
+    created: "2026-12-08T10:32:13.186776599+01:00"
     description: A Helm chart for Kubernetes
     digest: d297bddbf44f66688c062166c0b66f41326aa57d9bb17cd0114d90e5b1dec791
     name: SEMR_inference
@@ -339,4 +369,4 @@ entries:
     urls:
     - https://copandrej.github.io/NAOMI/SEMR_inference-0.3.0.tgz
     version: 0.3.0
-generated: "2026-03-02T09:18:06.277609504+01:00"
+generated: "2026-12-08T10:32:10.248561291+01:00"
