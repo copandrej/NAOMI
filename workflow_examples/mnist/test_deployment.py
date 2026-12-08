@@ -13,8 +13,9 @@ SYSTEM_IP = os.environ.get('SYSTEM_IP')
 
 @task(pod_template=get_pod_template())
 def test_deploy() -> None:
-    # Load the MNIST dataset and select an image
-    img_array = mnist.load_data()[0][0][0]
+    # Load the MNIST dataset and select a test image (a clear 7; train image 0 is an ambiguous 5)
+    (_, _), (x_test, y_test) = mnist.load_data()
+    img_array, label = x_test[0], int(y_test[0])
 
     # Save the image to a file
     Image.fromarray(img_array).save('my.png')
@@ -26,7 +27,7 @@ def test_deploy() -> None:
     # Log the response and check if the test passed
     response_json = response.json()
     logging.info(response_json)
-    assert response_json["class_index"] == 5, "Test failed!"
+    assert response_json["class_index"] == label, "Test failed!"
 
     # Remove the image file
     os.remove('my.png')

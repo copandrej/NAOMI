@@ -1,10 +1,10 @@
 #!/bin/bash
 
-# Install k3s if not already installed version v1.31.3+k3s1
+# Install k3s if not already installed version v1.37.3+k3s1
 if ! command -v k3s &> /dev/null
 then
   echo "k3s not found. Installing k3s..."
-  curl -sfL https://get.k3s.io | INSTALL_K3S_VERSION=v1.31.3+k3s1 sh -
+  curl -sfL https://get.k3s.io | INSTALL_K3S_VERSION=v1.37.3+k3s1 sh -
   sudo cp /etc/rancher/k3s/k3s.yaml ~/.kube/config
 fi
 

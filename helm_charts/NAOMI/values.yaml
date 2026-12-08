@@ -6,10 +6,10 @@ general:
 # Ray
 #
 ################################################
-rayVersion: "2.54.0"
+rayVersion: "2.61.0"
 headGroupSpecs:
   rayHead:
-    image: copandrej/ijs-custom:ray-amd64-ray254
+    image: copandrej/ijs-custom:ray-amd64-ray261
     resources:
       limits:
         cpu: "2"
@@ -29,7 +29,7 @@ workerGroups:
     rayStartParams:
       numCpus: "1"
     container:
-      image: copandrej/ijs-custom:ray-amd64-ray254
+      image: copandrej/ijs-custom:ray-amd64-ray261
       resources:
         limits:
           cpu: "1"
@@ -45,7 +45,7 @@ workerGroups:
     rayStartParams:
       numCpus: "1"
     container:
-      image: copandrej/ijs-custom:ray-aarch64-ray254
+      image: copandrej/ijs-custom:ray-aarch64-ray261
       resources:
         limits:
           cpu: "1"
@@ -62,54 +62,35 @@ kuberay-operator:
 #
 # MLFlow
 #
-# mlflow is a subchart, for all possible configurations and values refer to: https://github.com/bitnami/charts/tree/main/bitnami/mlflow/
+# mlflow-server is the mlflow subchart, for all possible configurations and values refer to: https://github.com/community-charts/helm-charts/tree/main/charts/mlflow
+# Its database is NAOMI's own PostgreSQL (templates/mlflow.yaml), artifacts are stored in the MinIO bucket "mlflow".
 ################################################
 mlflow:
   enabled: true
-  image:
-    repository: bitnamilegacy/mlflow # Fix for bitnami deprecating support for their docker images https://github.com/bitnami/charts/issues/35164
-  volumePermissions:
-    image:
-      repository: bitnamilegacy/os-shell
-  waitContainer:
-    image:
-      repository: bitnamilegacy/os-shell
-  gitImage:
-    image:
-      repository: bitnamilegacy/git
-  tracking:
-    auth:
-      enabled: false
-    service:
-      type: NodePort
-      ports:
-        http: 80
-      nodePorts:
-        http: "31007"
-    nodeSelector:
-      kubernetes.io/arch: "amd64"
-    # externalS3 new
-    externalS3:
-      host: "minio"
-      port: 9000
-      accessKeyID: "minio"
-      accessKeySecret: "miniostorage"
-      protocol: "http"
-      bucket: "mlflow"
-      serveArtifacts: true
-  run:
-    nodeSelector:
-      kubernetes.io/arch: "amd64"
-  minio:
-    enabled: false
-  postgresql:
-    enabled: true
-    primary:
-      service:
-        ports:
-          postgresql: 5430
-    image:
-      repository: bitnamilegacy/postgresql 
+
+mlflow-server:                              # the subchart's schema allows no extra keys, so the switch above lives outside it
+  backendStore:
+    databaseConnectionCheck: true           # wait for the database before starting
+    postgres:
+      enabled: true
+      host: mlflow-postgres
+      port: 5432
+      database: mlflow
+      user: mlflow
+      password: mlflow
+  artifactRoot:
+    proxiedArtifactStorage: true            # clients upload artifacts through the MLflow server
+    s3:
+      enabled: true
+      bucket: mlflow
+      awsAccessKeyId: "minio"
+      awsSecretAccessKey: "miniostorage"
+  serverAllowedHosts: ["*"]                 # MLflow rejects unknown Host and Origin headers by default,
+  corsAllowedOrigins: ["*"]                 # which breaks access by node IP (UI and clients)
+  extraEnvVars:
+    MLFLOW_S3_ENDPOINT_URL: "http://naomi-minio:9000"  # <release>-minio, change if your release is not named naomi
+  nodeSelector:
+    kubernetes.io/arch: "amd64"
 
 #################################################
 #
@@ -194,6 +175,7 @@ flyte-binary:
             - FLYTE_AWS_ENDPOINT: "http://<CHANGE-ME>:30085"
             - FLYTE_AWS_ACCESS_KEY_ID: "minio"
             - FLYTE_AWS_SECRET_ACCESS_KEY: "miniostorage"
+            - RAY_AUTH_MODE: "disabled"  # Ray 2.61 clients expect token auth by default; NAOMI's Ray cluster has it off
       task_resources:
         defaults:
           cpu: 1000m

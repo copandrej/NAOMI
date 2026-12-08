@@ -1,13 +1,12 @@
-ray[train,tune,serve,data,rllib] == 2.54.0
-fastapi[all] == 0.114.1
+ray[train,tune,serve,data] == 2.61.0
+python-multipart  # file uploads in Ray Serve endpoints (FastAPI comes with ray[serve])
 keras == 2.15.0
-mlflow == 3.2.0
+mlflow == 3.16.0
 flytekit==1.15.4
-pandas <= 2.1.4
-evaluate
-torchvision
+pandas < 2.3
 pillow
 requests
-tensorflow
+tensorflow == 2.15.1
 s3fs
 kubernetes
+prometheus-api-client == 0.5.5

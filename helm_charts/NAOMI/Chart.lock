@@ -1,18 +1,18 @@
 dependencies:
 - name: mlflow
-  repository: oci://registry-1.docker.io/bitnamicharts
-  version: 5.1.17
+  repository: https://community-charts.github.io/helm-charts
+  version: 1.11.7
 - name: minio
   repository: oci://registry-1.docker.io/bitnamicharts
   version: 17.0.21
 - name: flyte-binary
   repository: https://helm.flyte.org
-  version: v1.16.4
+  version: v1.16.8
 - name: kuberay-operator
   repository: https://ray-project.github.io/kuberay-helm/
-  version: 1.5.1
+  version: 1.8.0
 - name: kube-prometheus-stack
   repository: https://prometheus-community.github.io/helm-charts
-  version: 76.4.1
-digest: sha256:364f4a0240959df665d8816298c50f2a7e3d0a7b7580680df5be00f31102532d
-generated: "2026-02-24T13:07:46.415802601+01:00"
+  version: 94.5.0
+digest: sha256:f5da384aa575ee145d2be8fa18eec27b06c6e155ee3ee5d5106c4797568520fa
+generated: "2026-12-08T12:58:27.748269825+01:00"

@@ -1,0 +1,83 @@
+{{- if .Values.mlflow.enabled }}
+{{- $db := (index .Values "mlflow-server").backendStore.postgres }}
+# MLflow UI and API at http://<node_ip>:31007 (this name is what NAOMI MCP looks up in-cluster)
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-mlflow-tracking
+spec:
+  type: NodePort
+  selector:
+    app.kubernetes.io/name: mlflow-server
+    app.kubernetes.io/instance: {{ .Release.Name }}
+  ports:
+    - name: http
+      port: 80
+      targetPort: 5000
+      nodePort: 31007
+---
+# PostgreSQL for MLflow, credentials from mlflow-server.backendStore.postgres
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $db.host }}
+spec:
+  selector:
+    app.kubernetes.io/name: mlflow-postgres
+  ports:
+    - name: postgres
+      port: {{ $db.port }}
+      targetPort: postgres
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: {{ $db.host }}
+spec:
+  serviceName: {{ $db.host }}
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: mlflow-postgres
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: mlflow-postgres
+    spec:
+      nodeSelector:
+        kubernetes.io/arch: "amd64"
+      containers:
+        - name: postgres
+          image: postgres:18
+          env:
+            - name: POSTGRES_DB
+              value: {{ $db.database | quote }}
+            - name: POSTGRES_USER
+              value: {{ $db.user | quote }}
+            - name: POSTGRES_PASSWORD
+              value: {{ $db.password | quote }}
+          ports:
+            - name: postgres
+              containerPort: 5432
+          readinessProbe:
+            exec:
+              command: ["pg_isready", "-U", {{ $db.user | quote }}]
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: "1"
+              memory: 512Mi
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/postgresql
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 5Gi
+{{- end }}

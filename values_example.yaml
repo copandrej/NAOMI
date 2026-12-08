@@ -1,11 +1,11 @@
-# For all values refer to 'helm_charts/SEMR/values.yaml'
+# For all values refer to 'helm_charts/NAOMI/values.yaml'
 # Change <CHANGE-ME> to IP of machine running the k8s cluster
 general:
   ip: "<CHANGE-ME>"
 
 # Ray
 # Ray can't be disabled currently
-rayVersion: "2.54.0"
+rayVersion: "2.61.0"
 headGroupSpecs:
   rayHead:
     resources:
@@ -78,6 +78,7 @@ flyte-binary:
             - FLYTE_AWS_ENDPOINT: "http://<CHANGE-ME>:30085"
             - FLYTE_AWS_ACCESS_KEY_ID: "minio"
             - FLYTE_AWS_SECRET_ACCESS_KEY: "miniostorage"
+            - RAY_AUTH_MODE: "disabled"  # Ray 2.61 clients expect token auth by default; NAOMI's Ray cluster has it off
       task_resources: #adjust this for max flyte task pod resources (this is ceiling for task res. that you specify in example workflows)
         defaults:
           cpu: 2000m

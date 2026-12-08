@@ -1,6 +1,6 @@
 all:
   vars:
-    microk8s: "1.35/stable"
+    microk8s: "1.36/stable"
     addons:
       - dns
       - storage

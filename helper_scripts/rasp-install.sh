@@ -7,7 +7,7 @@ fi
 
 # install microk8s
 sudo apt update && sudo apt upgrade -y && sudo apt install snapd -y &&
-sudo snap install microk8s --classic --channel=1.35/stable &&
+sudo snap install microk8s --classic --channel=1.36/stable &&
 sleep 10
 sudo usermod -a -G microk8s $USER &&
 sudo chown -f -R $USER ~/.kube &&

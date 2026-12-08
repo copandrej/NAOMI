@@ -1,5 +1,6 @@
 #!/bin/bash
 set -e
+# Needs docker, kind, kubectl and helm. Tested with kind v0.33.0 (Kubernetes 1.37)
 
 
 # delete existing cluster if exists
@@ -126,6 +127,7 @@ flyte-binary:
             - FLYTE_AWS_ENDPOINT: "http://$HOST_IP:30085"
             - FLYTE_AWS_ACCESS_KEY_ID: "minio"
             - FLYTE_AWS_SECRET_ACCESS_KEY: "miniostorage"
+            - RAY_AUTH_MODE: "disabled"
        
 minio:
   enabled: true
@@ -148,10 +150,10 @@ kube-prometheus-stack:
         enabled: true
 EOF
 
-# Install NAOMI-0.5.0 with a Helm command in a namespace called "project"
+# Install NAOMI-0.6.0 with a Helm command in a namespace called "project"
 helm repo add naomi_charts https://copandrej.github.io/NAOMI/
 helm repo update
-helm install naomi naomi_charts/NAOMI --version 0.5.0 --values values-kind.yaml -n project --create-namespace
+helm install naomi naomi_charts/NAOMI --version 0.6.0 --values values-kind.yaml -n project --create-namespace
 
 rm values-kind.yaml
 echo "✅ NAOMI deployment is in progress. This will take a few minutes. You can check the status of the pods with: kubectl get pods -n project -w"
