@@ -176,6 +176,13 @@ flyte-binary:
             - FLYTE_AWS_ACCESS_KEY_ID: "minio"
             - FLYTE_AWS_SECRET_ACCESS_KEY: "miniostorage"
             - RAY_AUTH_MODE: "disabled"  # Ray 2.61 clients expect token auth by default; NAOMI's Ray cluster has it off
+            # In-cluster service URLs under their standard names: mlflow, ray.init() and s3fs/pandas "s3://" find them on their own
+            - MLFLOW_TRACKING_URI: "http://{{ .Release.Name }}-mlflow-tracking.{{ .Release.Namespace }}.svc.cluster.local"
+            - RAY_ADDRESS: "ray://ray-serve-head-svc.{{ .Release.Namespace }}.svc.cluster.local:10001"
+            - AWS_ENDPOINT_URL: "http://{{ .Release.Name }}-minio.{{ .Release.Namespace }}.svc.cluster.local:9000"
+            - AWS_ACCESS_KEY_ID: "minio"
+            - AWS_SECRET_ACCESS_KEY: "miniostorage"
+            - NAOMI_SERVE_URL: "http://ray-serve-head-svc.{{ .Release.Namespace }}.svc.cluster.local:8000"  # Ray Serve endpoints: <url>/<route>
       task_resources:
         defaults:
           cpu: 1000m

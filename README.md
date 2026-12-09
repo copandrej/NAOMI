@@ -39,7 +39,7 @@ Skip this step if you already have a kubernetes cluster with required addons.
 
 ```bash
 helm repo add naomi_charts https://copandrej.github.io/NAOMI/
-helm install naomi naomi_charts/NAOMI --version 0.6.0 --values values_example.yaml -n your_namespace --create-namespace
+helm install naomi naomi_charts/NAOMI --version 0.6.1 --values values_example.yaml -n your_namespace --create-namespace
 ```
 
 Upgrading an existing install to a new NAOMI version may break it, reinstall instead (`helm uninstall naomi -n your_namespace`, then `helm install` as above).

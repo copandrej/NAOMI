@@ -1,3 +1,14 @@
+{{- /* MLflow and MinIO URLs for code inside @ray.remote and Serve replicas; KubeRay sets RAY_ADDRESS itself */ -}}
+{{- define "naomi.rayServiceEnv" }}
+- name: MLFLOW_TRACKING_URI
+  value: http://{{ .Release.Name }}-mlflow-tracking
+- name: AWS_ENDPOINT_URL
+  value: http://{{ .Release.Name }}-minio:9000
+- name: AWS_ACCESS_KEY_ID
+  value: {{ .Values.minio.auth.rootUser | quote }}
+- name: AWS_SECRET_ACCESS_KEY
+  value: {{ .Values.minio.auth.rootPassword | quote }}
+{{- end }}
 apiVersion: ray.io/v1
 kind: RayCluster
 metadata:
@@ -49,6 +60,7 @@ spec:
                 value: http://{{ .Release.Name }}-grafana
               - name: RAY_PROMETHEUS_HOST
                 value: http://prom-prometheus:9090
+              {{- include "naomi.rayServiceEnv" . | nindent 14 }}
         volumes:
           - name: ray-logs
             emptyDir: {}
@@ -68,6 +80,8 @@ spec:
           containers:
             - name: ray-worker
               image: {{ .Values.workerGroups.amdGroup.container.image }}
+              env:
+                {{- include "naomi.rayServiceEnv" . | nindent 16 }}
               resources:
                 limits:
                   cpu: "{{ .Values.workerGroups.amdGroup.container.resources.limits.cpu }}"
@@ -90,6 +104,8 @@ spec:
           containers:
             - name: ray-worker
               image: {{ .Values.workerGroups.aarchGroup.container.image }}
+              env:
+                {{- include "naomi.rayServiceEnv" . | nindent 16 }}
               resources:
                 limits:
                   cpu: "{{ .Values.workerGroups.aarchGroup.container.resources.limits.cpu }}"

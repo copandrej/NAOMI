@@ -87,7 +87,7 @@ Note: If you want to use MinIO for data storage like QoE example, see [MinIO Int
 
 ## Step 3: Model Training with Ray
 
-Replace our example model with your model in train_ray.py. Here you can also adjust the parameters for Ray, such as number of CPUs, memory, etc. For more information refer to Ray docs. Note that we use SYSTEM_IP environment variable to connect to Ray cluster, which is set when executing the workflow later. The arguments to flyte task train can be set when running the flyte workflow so you can control the number of epochs, batch size. This can be useful for automation. Add parameters to flyte tasks if needed. 
+Replace our example model with your model in train_ray.py. Here you can also adjust the parameters for Ray, such as number of CPUs, memory, etc. For more information refer to Ray docs. The examples connect through SYSTEM_IP, set when running the workflow. New workflows don't need it: NAOMI sets `RAY_ADDRESS`, `MLFLOW_TRACKING_URI`, `AWS_*` (MinIO) and `NAOMI_SERVE_URL`, so `ray.init()`, MLflow and s3fs connect on their own. The arguments to flyte task train can be set when running the flyte workflow so you can control the number of epochs, batch size. This can be useful for automation. Add parameters to flyte tasks if needed. 
 
 
 ```python
