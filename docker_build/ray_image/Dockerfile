@@ -8,7 +8,8 @@ ENV UV_PYTHON_DOWNLOADS=never
 
 # Install dependencies from requirements.txt
 COPY requirements.txt .
-RUN uv pip install --system -r requirements.txt
+# best match across PyPI and the PyTorch CPU index (requirements.txt): that index also carries a few PyPI packages in old versions only
+RUN uv pip install --system --index-strategy unsafe-best-match -r requirements.txt
 
-# docker build . --tag copandrej/ijs-custom:ray-amd64-ray261
-# docker build . --tag copandrej/ijs-custom:ray-aarch64-ray261 # on a raspberry pi
+# docker build . --tag copandrej/ijs-custom:ray-amd64-ray261-ml
+# docker build . --tag copandrej/ijs-custom:ray-aarch64-ray261-ml # on a raspberry pi

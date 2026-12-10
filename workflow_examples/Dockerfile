@@ -1,5 +1,5 @@
 # Same image as the Ray cluster, so Ray and Python versions always match the Ray client
-FROM copandrej/ijs-custom:ray-amd64-ray261
+FROM copandrej/ijs-custom:ray-amd64-ray261-ml
 
 USER root
 WORKDIR /root

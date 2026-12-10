@@ -39,6 +39,10 @@ spec:
               value: {{ .Values.naomiAgent.baseUrl | quote }}
             - name: CONTEXT_WINDOW
               value: {{ .Values.naomiAgent.contextWindow | quote }}
+            {{- with .Values.naomiAgent.extraBody }}
+            - name: MODEL_EXTRA_BODY
+              value: {{ toJson . | quote }}
+            {{- end }}
             - name: MCP_URL
               value: "http://naomi-mcp:8000/mcp"
             - name: NAOMI_SYSTEM_IP

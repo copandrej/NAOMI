@@ -39,7 +39,7 @@ Skip this step if you already have a kubernetes cluster with required addons.
 
 ```bash
 helm repo add naomi_charts https://copandrej.github.io/NAOMI/
-helm install naomi naomi_charts/NAOMI --version 0.6.1 --values values_example.yaml -n your_namespace --create-namespace
+helm install naomi naomi_charts/NAOMI --version 0.6.2 --values values_example.yaml -n your_namespace --create-namespace
 ```
 
 Upgrading an existing install to a new NAOMI version may break it, reinstall instead (`helm uninstall naomi -n your_namespace`, then `helm install` as above).
@@ -107,7 +107,7 @@ Quality of Experience (QoE) prediction is a workflow example adjusted from O-RAN
 1. Populate MinIO with file `insert.py` in `workflow_examples/QoE_Prediction/populate_minio/` (Change IP endpoint of MinIO in the script).
 2. Run the workflow with Flyte CLI from `workflow_examples/QoE_Prediction/` directory; --bt_s is batch size, --n is dataset size (1, 10, 100):
     ```bash
-   pyflyte run --remote --env SYSTEM_IP=$(hostname -I | awk '{print $1}') --image copandrej/flyte_workflow:10 wf.py qoe_train --bt_s 10 --n 1
+   pyflyte run --remote --env SYSTEM_IP=$(hostname -I | awk '{print $1}') --image copandrej/flyte_workflow:11 wf.py qoe_train --bt_s 10 --n 1
    ```
 3. Monitor the progress on dashboards.
 
@@ -118,7 +118,7 @@ A workflow example for distributed data processing, distributed model training, 
 1. Populate MinIO with file `populate.py` in `workflow_examples/mnist/populate_minio/` (Change IP endpoint of MinIO in the script).
 2. Run the workflow with Flyte CLI from `workflow_examples/mnist/` directory:
     ```bash
-    pyflyte run --remote --env SYSTEM_IP=$(hostname -I | awk '{print $1}') --image copandrej/flyte_workflow:10 wf.py mnist_train
+    pyflyte run --remote --env SYSTEM_IP=$(hostname -I | awk '{print $1}') --image copandrej/flyte_workflow:11 wf.py mnist_train
 
     ```
 3. Monitor the progress on dashboards.

@@ -218,10 +218,10 @@ Next step is to build the Docker image for your workflow and run it on NAOMI. Th
 ### 1. Setup Requirements
 
 Flyte tasks talk to the Ray cluster through the Ray client, which only works when Ray and Python versions match the cluster exactly (Ray 2.61.0, Python 3.11).
-The easiest way is to build on the NAOMI Ray image, which already has Ray, TensorFlow/Keras, MLflow, flytekit and the other core packages, and add only what your code needs:
+The easiest way is to build on the NAOMI Ray image, which already has Ray, TensorFlow/Keras, PyTorch, scikit-learn, XGBoost, LightGBM, MLflow, flytekit and the other core packages, and add only what your code needs:
 
 ```dockerfile
-FROM copandrej/ijs-custom:ray-amd64-ray261
+FROM copandrej/ijs-custom:ray-amd64-ray261-ml
 USER root
 RUN uv pip install --system <your extra packages>
 COPY . /root

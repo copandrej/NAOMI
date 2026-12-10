@@ -9,7 +9,7 @@ general:
 rayVersion: "2.61.0"
 headGroupSpecs:
   rayHead:
-    image: copandrej/ijs-custom:ray-amd64-ray261
+    image: copandrej/ijs-custom:ray-amd64-ray261-ml
     resources:
       limits:
         cpu: "2"
@@ -29,7 +29,7 @@ workerGroups:
     rayStartParams:
       numCpus: "1"
     container:
-      image: copandrej/ijs-custom:ray-amd64-ray261
+      image: copandrej/ijs-custom:ray-amd64-ray261-ml
       resources:
         limits:
           cpu: "1"
@@ -45,7 +45,7 @@ workerGroups:
     rayStartParams:
       numCpus: "1"
     container:
-      image: copandrej/ijs-custom:ray-aarch64-ray261
+      image: copandrej/ijs-custom:ray-aarch64-ray261-ml
       resources:
         limits:
           cpu: "1"
@@ -242,7 +242,8 @@ naomiAgent:
   baseUrl: "http://<LLM-HOST>:11434/v1"     # OpenAI-compatible endpoint, e.g. Ollama http://<host>:11434/v1, vLLM http://<host>:8000/v1, https://api.openai.com/v1
   model: "qwen3.5:9b-64k"                   # Model name on that endpoint (tested with qwen3.5:9b, 64k context, on Ollama)
   contextWindow: 65536                      # The model's context size in tokens, shown as "context left" in the UI
-  secretName: ""                            # Optional Secret with OPENAI_API_KEY, for endpoints that need a key
+  extraBody: {}                             # Extra, endpoint-specific request fields, e.g. vLLM: {chat_template_kwargs: {reasoning_effort: low}}
+  secretName: ""                            # Optional Secret, loaded as env vars: OPENAI_API_KEY for endpoints that need a key, MODEL_SSL_VERIFY=false for a self-signed HTTPS endpoint
 
 #################################################
 #
