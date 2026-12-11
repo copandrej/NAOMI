@@ -156,10 +156,10 @@ kube-prometheus-stack:
         enabled: true
 EOF
 
-# Install NAOMI-0.6.2 with a Helm command in a namespace called "project"
+# Install NAOMI-0.6.3 with a Helm command in a namespace called "project"
 helm repo add naomi_charts https://copandrej.github.io/NAOMI/
 helm repo update
-helm install naomi naomi_charts/NAOMI --version 0.6.2 --values values-kind.yaml -n project --create-namespace
+helm install naomi naomi_charts/NAOMI --version 0.6.3 --values values-kind.yaml -n project --create-namespace
 
 rm values-kind.yaml
 echo "✅ NAOMI deployment is in progress. This will take a few minutes. You can check the status of the pods with: kubectl get pods -n project -w"

@@ -1,6 +1,6 @@
 [project]
 name = "NAOMI"
-version = "0.6.2"
+version = "0.6.3"
 description = "NAOMI is a production MLOps solution designed for deployment on a heterogeneous Kubernetes cluster"
 readme = "README.md"
 requires-python = ">=3.11"

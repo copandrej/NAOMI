@@ -38,7 +38,7 @@ spec:
             - name: OPENAI_BASE_URL
               value: {{ .Values.naomiAgent.baseUrl | quote }}
             - name: CONTEXT_WINDOW
-              value: {{ .Values.naomiAgent.contextWindow | quote }}
+              value: {{ .Values.naomiAgent.contextWindow | int | quote }}  # int: Helm prints big numbers as 1.048576e+06
             {{- with .Values.naomiAgent.extraBody }}
             - name: MODEL_EXTRA_BODY
               value: {{ toJson . | quote }}
